@@ -1,0 +1,326 @@
+:root {
+  --ink: #1c2b39;
+  --ink-soft: #4a5a68;
+  --paper: #ffffff;
+  --paper-dim: #eef0ef;
+  --line: #d8dcd8;
+  --navy: #1c2b39;
+  --navy-deep: #101c27;
+  --brass: #b3873f;
+  --brass-deep: #8f6a2f;
+  --status-approved: #3f6c51;
+  --status-pending: #b3873f;
+  --status-rejected: #a4433a;
+  --radius: 6px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper-dim);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: var(--navy);
+  color: var(--paper);
+  border-bottom: 3px solid var(--brass);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-mark {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brass);
+  color: var(--navy-deep);
+  font-family: var(--font-display);
+  font-weight: 700;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.site-nav { display: flex; gap: 28px; }
+.site-nav a {
+  font-size: 0.92rem;
+  color: #cfd8df;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.site-nav a:hover { color: var(--paper); border-color: var(--brass); }
+
+.site-main { max-width: 1080px; margin: 0 auto; padding: 40px 28px 80px; }
+
+.site-footer {
+  text-align: center;
+  padding: 22px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--line);
+}
+
+.page-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin: 0 0 6px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--navy-deep);
+}
+
+.page-sub {
+  color: var(--ink-soft);
+  margin: 0 0 32px;
+  max-width: 60ch;
+  line-height: 1.5;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s;
+}
+.btn:hover { background: var(--navy-deep); transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--line);
+}
+.btn-secondary:hover { background: var(--paper-dim); }
+.btn-danger {
+  background: transparent;
+  color: var(--status-rejected);
+  border-color: var(--status-rejected);
+}
+.btn-danger:hover { background: #fbeceb; }
+.btn-small { padding: 6px 12px; font-size: 0.8rem; }
+
+/* Kartu fasilitas — bergaya slip tiket dengan tepi berlubang */
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.ticket-card {
+  position: relative;
+  background: var(--paper);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(16, 28, 39, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-band {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg, var(--brass) 0 10px, transparent 10px 18px
+  );
+}
+
+.ticket-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+
+.ticket-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--navy-deep);
+}
+
+.ticket-loc {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+.ticket-desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.ticket-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.capacity-pill {
+  font-size: 0.78rem;
+  color: var(--navy);
+  background: var(--paper-dim);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+/* Status stamp */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1.5px solid currentColor;
+}
+.stamp-pending { color: var(--status-pending); }
+.stamp-approved { color: var(--status-approved); }
+.stamp-rejected { color: var(--status-rejected); }
+
+/* Forms */
+.form-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  max-width: 560px;
+}
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+  border-color: var(--brass);
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-actions { display: flex; gap: 10px; margin-top: 22px; }
+
+/* Table */
+.table-wrap {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+thead { background: var(--navy); color: var(--paper); }
+th, td {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+}
+th { font-weight: 500; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+tbody tr { border-top: 1px solid var(--line); }
+tbody tr:hover { background: var(--paper-dim); }
+.row-actions { display: flex; gap: 8px; }
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-soft);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.back-link:hover { color: var(--navy); }
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 36px 0 16px;
+  color: var(--navy-deep);
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+}
+.alert-error { background: #fbeceb; color: var(--status-rejected); border: 1px solid #f0c6c2; }
+.alert-success { background: #ecf3ee; color: var(--status-approved); border: 1px solid #c9dfd0; }
+
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .field-row { grid-template-columns: 1fr; }
+}
