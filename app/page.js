@@ -1,5 +1,8 @@
 import { supabase } from "@/lib/supabaseClient";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 async function getFacilities() {
   const { data, error } = await supabase
     .from("facilities")
